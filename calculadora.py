@@ -39,6 +39,16 @@ def format_price(amount: float) -> str:
     return f"${amount:,.0f}"
 
 
+def print_receipt(product: str, size: str, quantity: int, discount_amount: float, total: float):
+    """New small function: prints the order summary."""
+    print("=== order ===")
+    print(f"product  : {product}")
+    print(f"size     : {size}")
+    print(f"quantity : {quantity}")
+    print(f"discount : {format_price(discount_amount)}")
+    print(f"total    : {format_price(total)}")
+
+
 def calculate(product: str, size: str, quantity: int, customer_type: str):
     if quantity <= 0:
         raise ValueError("Quantity must be greater than 0")
@@ -80,14 +90,8 @@ def main():
             print(f"Error: {error}")
             continue
 
-        print("=== order ===")
-        print(f"product  : {product}")
-        print(f"size     : {size}")
-        print(f"quantity : {quantity}")
-        print(f"discount : {format_price(discount_amount)}")
-        print(f"total    : {format_price(total)}")
+        print_receipt(product, size, quantity, discount_amount, total)
 
         if input("enter 1 to close the loop (anything else to continue): ") == "1":
             break
-
 
